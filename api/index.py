@@ -98,7 +98,8 @@ def analyze():
             'rating': round(app_data['score'],1), 'installs': app_data['installs'],
             'icon': app_data['icon'], 'trust_score': score,
             'label': prediction, 'avg_polarity': avg_pol,
-            'reasons': reasons, 'reviews': top_reviews
+            'reasons': reasons, 'reviews': top_reviews,
+            'url': app_data['url'] # Add the app URL here
         })
     except Exception as e:
         return jsonify({'success': False, 'error': str(e)})
@@ -169,11 +170,27 @@ body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var
 /* ── Card ── */
 .card { background:var(--surface); border-radius:var(--radius); padding:28px; border:1px solid var(--surface2); display:none; animation:fadeUp .4s ease; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
-
 .app-header { display:flex; align-items:center; gap:16px; margin-bottom:24px; }
 .app-header img { width:64px; height:64px; border-radius:14px; }
 .app-header h3 { font-size:20px; font-weight:700; }
 .app-header p { font-size:13px; color:var(--text3); margin-top:2px; }
+
+/* Play Store Button */
+.playstore-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+.playstore-button:hover {
+  background-color: var(--accent-hover);
+}
 
 /* ── Score ── */
 .score-section { text-align:center; margin:24px 0; }
@@ -320,7 +337,8 @@ async function analyze(id){
         ${d.reasons.map(r=>`<div class="reason"><div class="dot" style="background:${dot}"></div>${r}</div>`).join('')}
       </div>
       <hr class="divider"/>
-      <div class="reviews-section"><h4>💬 Top Reviews</h4>${revHTML}</div>`;
+      <div class="reviews-section"><h4>💬 Top Reviews</h4>${revHTML}</div>
+      <a href="${d.url}" target="_blank" class="playstore-button">View on Play Store</a>`;
     $('card').style.display='block';
   }catch(e){
     $('spin').style.display='none';
@@ -332,5 +350,4 @@ async function analyze(id){
 document.addEventListener('click',e=>{if(!e.target.closest('.search-wrapper'))$('sug').style.display='none';});
 </script>
 </body>
-</html>"""
-
+</html>
